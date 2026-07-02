@@ -3,8 +3,8 @@
     <div class="problem-banner">
       <div class="banner-icon">⚠️</div>
       <div class="banner-content">
-        <div class="banner-title">对不齐的问题</div>
-        <div class="banner-desc">光学与SAR影像存在几何配准偏差</div>
+        <div class="banner-title">多源异构数据空间对应难题</div>
+        <div class="banner-desc">复杂地形易产生透视收缩、叠掩与雷达阴影</div>
       </div>
     </div>
 
@@ -37,7 +37,7 @@
             <div class="line-display">
               <div class="line-item line-green">
                 <div class="line-color green"></div>
-                <span>对齐边界</span>
+                <span>对象级联合绑定</span>
               </div>
             </div>
           </div>
@@ -61,7 +61,7 @@
       </div>
 
       <div class="quality-badge">
-        ✅ 对重点监测区实现亚像素级局部精配准
+        ✅ 基于光学-SAR残余配准与多源对象级关联
       </div>
     </div>
 
@@ -73,27 +73,27 @@
       <div class="workflow-steps">
         <div class="step-item">
           <span class="step-num">1</span>
-          <span class="step-name">几何预处理</span>
+          <span class="step-name">RIFT同名结构</span>
         </div>
         <div class="step-arrow">→</div>
         <div class="step-item">
           <span class="step-num">2</span>
-          <span class="step-name">稳定特征提取</span>
+          <span class="step-name">RANSAC纠正</span>
         </div>
         <div class="step-arrow">→</div>
         <div class="step-item">
           <span class="step-num">3</span>
-          <span class="step-name">跨模态深度匹配</span>
+          <span class="step-name">多维协同配准</span>
         </div>
         <div class="step-arrow">→</div>
         <div class="step-item">
           <span class="step-num">4</span>
-          <span class="step-name">DEM地形约束</span>
+          <span class="step-name">动态缓冲绑定</span>
         </div>
         <div class="step-arrow">→</div>
         <div class="step-item">
           <span class="step-num">5</span>
-          <span class="step-name">亚像素精配准</span>
+          <span class="step-name">标准时空底座</span>
         </div>
       </div>
     </div>

@@ -109,7 +109,7 @@ const allStats = ref<any>(null)
 
 onMounted(async () => {
   try {
-    const response = await fetch('/mock/stats.json')
+    const response = await fetch('./mock/stats.json')
     allStats.value = await response.json()
   } catch (error) {
     console.error('Error loading stats:', error)

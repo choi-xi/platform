@@ -9,8 +9,6 @@
     <NewRightPanel />
     
     <MapToolBar />
-    
-    <NewTimelineControl />
   </div>
 </template>
 
@@ -19,7 +17,6 @@ import { provide, ref } from 'vue';
 import NewHeader from '../components/layout/NewHeader.vue';
 import NewLeftPanel from '../components/layout/NewLeftPanel.vue';
 import NewRightPanel from '../components/layout/NewRightPanel.vue';
-import NewTimelineControl from '../components/layout/NewTimelineControl.vue';
 import MapToolBar from '../components/map/MapToolBar.vue';
 import CesiumMap from '../components/map/CesiumMap.vue';
 

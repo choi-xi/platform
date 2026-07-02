@@ -16,76 +16,28 @@
     </div>
 
     <div class="panel-content">
-      <div v-show="activeTab === 'overview'" class="tab-content">
-        <OverviewPanel />
+      <div v-show="activeTab === 'detection'" class="tab-content">
+        <DetectionPanel />
       </div>
 
-      <div v-show="activeTab === 'data'" class="tab-content">
-        <DataManagementPanel />
-      </div>
-
-      <div v-show="activeTab === 'registration'" class="tab-content">
-        <RegistrationPanel />
-      </div>
-
-      <div v-show="activeTab === 'pre'" class="tab-content">
-        <HouseArchivePanel />
-      </div>
-
-      <div v-show="activeTab === 'during'" class="tab-content">
-        <ChangeDetectionPanel />
-      </div>
-
-      <div v-show="activeTab === 'post'" class="tab-content">
-        <PostDisasterPanel />
-      </div>
-
-      <div v-show="activeTab === 'verify'" class="tab-content">
-        <VerificationPanel />
-      </div>
-
-      <div v-show="activeTab === 'report'" class="tab-content">
-        <ReportPanel />
+      <div v-show="activeTab === 'screening'" class="tab-content">
+        <RiskScreeningPanel />
       </div>
     </div>
   </aside>
 </template>
 
 <script setup lang="ts">
-import { ref, watch, computed, inject } from 'vue';
-import OverviewPanel from '../modules/OverviewPanel.vue';
-import DataManagementPanel from '../modules/DataManagementPanel.vue';
-import RegistrationPanel from '../modules/RegistrationPanel.vue';
-import HouseArchivePanel from '../modules/HouseArchivePanel.vue';
-import ChangeDetectionPanel from '../modules/ChangeDetectionPanel.vue';
-import PostDisasterPanel from '../modules/PostDisasterPanel.vue';
-import VerificationPanel from '../modules/VerificationPanel.vue';
-import ReportPanel from '../modules/ReportPanel.vue';
+import { ref } from 'vue';
+import DetectionPanel from '../modules/DetectionPanel.vue';
+import RiskScreeningPanel from '../modules/RiskScreeningPanel.vue';
 
-const activeTab = ref('overview');
-const activeModule = inject('activeModule', ref('dashboard'));
+const activeTab = ref('detection');
 
 const tabs = [
-  { id: 'overview', icon: '📊', text: '概览' },
-  { id: 'data', icon: '📁', text: '数据' },
-  { id: 'registration', icon: '🔗', text: '配准' },
-  { id: 'pre', icon: '🏠', text: '建档' },
-  { id: 'during', icon: '⚡', text: '识别' },
-  { id: 'post', icon: '📈', text: '研判' },
-  { id: 'verify', icon: '✅', text: '核验' },
-  { id: 'report', icon: '📄', text: '报告' }
+  { id: 'detection', icon: '⚡', text: '林下房屋识别' },
+  { id: 'screening', icon: '🏠', text: '房屋预测输出' }
 ];
-
-watch(activeModule, (newVal: string) => {
-  if (newVal === 'dashboard') activeTab.value = 'overview';
-  else if (newVal === 'data') activeTab.value = 'data';
-  else if (newVal === 'registration') activeTab.value = 'registration';
-  else if (newVal === 'pre') activeTab.value = 'pre';
-  else if (newVal === 'during') activeTab.value = 'during';
-  else if (newVal === 'post') activeTab.value = 'post';
-  else if (newVal === 'verify') activeTab.value = 'verify';
-  else if (newVal === 'report') activeTab.value = 'report';
-});
 </script>
 
 <style lang="scss" scoped>
@@ -93,7 +45,7 @@ watch(activeModule, (newVal: string) => {
   position: absolute;
   top: 80px;
   right: 16px;
-  bottom: 95px;
+  bottom: 24px;
   width: 360px;
   background: rgba(8, 20, 45, 0.95);
   backdrop-filter: blur(12px);
@@ -117,16 +69,16 @@ watch(activeModule, (newVal: string) => {
 }
 
 .panel-tab {
-  flex: 1 1 40px;
+  flex: 1 1 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  padding: 8px 6px;
+  padding: 12px 6px;
   border-radius: 8px;
   cursor: pointer;
   color: rgba(255, 255, 255, 0.6);
-  font-size: 11px;
+  font-size: 14px;
   transition: all 0.3s;
   text-align: center;
 
@@ -142,7 +94,7 @@ watch(activeModule, (newVal: string) => {
   }
 
   .tab-icon {
-    font-size: 14px;
+    font-size: 18px;
   }
 }
 

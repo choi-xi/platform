@@ -3,10 +3,12 @@
 export interface Layer {
   id: string;
   name: string;
-  type: 'optical' | 'sar' | 'dem' | 'weather' | 'disaster' | 'infrastructure' | 'result';
+  type: 'optical' | 'sar' | 'dem' | 'weather' | 'disaster' | 'infrastructure' | 'result' | 'custom';
   visible: boolean;
   opacity: number;
   legend: string;
+  features?: any[];
+  file?: File;
 }
 
 export interface RegistrationTask {
@@ -81,20 +83,18 @@ export interface VerificationTask {
 
 // 1. 图层数据
 export const layers: Layer[] = [
-  { id: 'optical', name: '光学影像', type: 'optical', visible: true, opacity: 0.8, legend: 'image' },
-  { id: 'sar_backscatter', name: 'SAR后向散射', type: 'sar', visible: false, opacity: 0.7, legend: 'image' },
+  { id: 'optical', name: '光学影像 (高分/哨兵2)', type: 'optical', visible: true, opacity: 0.8, legend: 'image' },
+  { id: 'sar_backscatter', name: '多极化SAR (GF-3/S-1)', type: 'sar', visible: false, opacity: 0.7, legend: 'image' },
   { id: 'sar_deformation', name: 'SAR形变场', type: 'sar', visible: false, opacity: 0.6, legend: 'heatmap' },
-  { id: 'dem', name: 'DEM地形', type: 'dem', visible: false, opacity: 0.5, legend: 'elevation' },
+  { id: 'dem', name: '高精度DEM地形', type: 'dem', visible: false, opacity: 0.5, legend: 'elevation' },
   { id: 'rainfall', name: '降雨气象', type: 'weather', visible: false, opacity: 0.6, legend: 'rain' },
   { id: 'history_landslide', name: '历史滑坡点', type: 'disaster', visible: false, opacity: 1, legend: 'triangle' },
   { id: 'history_debris', name: '历史泥石流点', type: 'disaster', visible: false, opacity: 1, legend: 'circle' },
-  { id: 'house', name: '房屋', type: 'infrastructure', visible: true, opacity: 0.9, legend: 'house' },
-  { id: 'road', name: '道路', type: 'infrastructure', visible: true, opacity: 0.9, legend: 'line' },
-  { id: 'settlement', name: '居民点', type: 'infrastructure', visible: false, opacity: 1, legend: 'cluster' },
-  { id: 'forest_house', name: '林下/林缘房屋', type: 'result', visible: true, opacity: 1, legend: 'house_warning' },
-  { id: 'new_landslide', name: '新增滑坡变化图斑', type: 'result', visible: false, opacity: 0.7, legend: 'polygon_red' },
-  { id: 'new_debris', name: '新增泥石流变化图斑', type: 'result', visible: false, opacity: 0.7, legend: 'polygon_yellow' },
-  { id: 'road_block', name: '道路阻断点', type: 'result', visible: false, opacity: 1, legend: 'road_block' },
+  { id: 'house', name: '官方房屋台账', type: 'infrastructure', visible: true, opacity: 0.9, legend: 'house' },
+  { id: 'road', name: '官方路网台账', type: 'infrastructure', visible: true, opacity: 0.9, legend: 'line' },
+  { id: 'settlement', name: '已知居民点', type: 'infrastructure', visible: false, opacity: 1, legend: 'cluster' },
+  { id: 'forest_house', name: 'AI识别林下建筑', type: 'result', visible: true, opacity: 1, legend: 'house_warning' },
+  { id: 'hidden_risk', name: '未登记隐蔽承灾体', type: 'result', visible: true, opacity: 0.9, legend: 'polygon_red' },
   { id: 'heatmap', name: '次生风险热力图', type: 'result', visible: false, opacity: 0.5, legend: 'heatmap' }
 ];
 

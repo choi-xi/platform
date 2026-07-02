@@ -143,7 +143,8 @@ const getTypeText = (type: string) => {
   return map[type] || type;
 };
 
-const getLevelText = (level: string) => {
+const getLevelText = (level?: string) => {
+  if (!level) return '';
   const map: Record<string, string> = {
     low: '低',
     medium: '中',

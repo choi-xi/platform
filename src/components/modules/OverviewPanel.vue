@@ -74,22 +74,22 @@
 import { overviewStats } from '../../utils/newMockData';
 
 const stats = [
-  { icon: '🗺️', value: '1', label: '监测区域', color: 'linear-gradient(135deg, #00c6ff, #0072ff)' },
-  { icon: '📁', value: '15', label: '数据图层', color: 'linear-gradient(135deg, #667eea, #764ba2)' },
-  { icon: '🏠', value: overviewStats.forestHouses, label: '林下/林缘房屋', color: 'linear-gradient(135deg, #11998e, #38ef7d)' },
-  { icon: '⚠️', value: overviewStats.highRiskHouses, label: '高风险房屋', color: 'linear-gradient(135deg, #f093fb, #f5576c)' },
-  { icon: '🆕', value: overviewStats.newLandslides, label: '新增滑坡/泥石流', color: 'linear-gradient(135deg, #4facfe, #00f2fe)' },
-  { icon: '🚧', value: overviewStats.roadBlocks, label: '道路阻断', color: 'linear-gradient(135deg, #fa709a, #fee140)' },
-  { icon: '📏', value: overviewStats.affectedArea + '㎡', label: '受灾面积', color: 'linear-gradient(135deg, #a8edea, #fed6e3)' },
-  { icon: '🔔', value: overviewStats.riskWarnings, label: '次生风险预警', color: 'linear-gradient(135deg, #d299c2, #fef9d7)' }
+  { icon: '🗺️', value: '1', label: '重点监测区域', color: 'linear-gradient(135deg, #00c6ff, #0072ff)' },
+  { icon: '📡', value: '25', label: 'SAR穿透检出隐蔽目标', color: 'linear-gradient(135deg, #667eea, #764ba2)' },
+  { icon: '🏠', value: overviewStats.forestHouses, label: '林下/林缘承灾体总数', color: 'linear-gradient(135deg, #11998e, #38ef7d)' },
+  { icon: '⚠️', value: '143', label: '未登记(隐形)居民点', color: 'linear-gradient(135deg, #f093fb, #f5576c)' },
+  { icon: '🆕', value: overviewStats.newLandslides, label: '新增滑坡/泥石流风险', color: 'linear-gradient(135deg, #4facfe, #00f2fe)' },
+  { icon: '🚧', value: overviewStats.roadBlocks, label: '道路与基础设施阻断', color: 'linear-gradient(135deg, #fa709a, #fee140)' },
+  { icon: '📏', value: overviewStats.affectedArea + '㎡', label: 'SAR有效穿透探测面积', color: 'linear-gradient(135deg, #a8edea, #fed6e3)' },
+  { icon: '🔔', value: overviewStats.riskWarnings, label: '林下隐性风险预警', color: 'linear-gradient(135deg, #d299c2, #fef9d7)' }
 ];
 
 const priorityList = [
-  { id: 'P001', name: '滑坡核心区', level: 'high', priority: 1 },
-  { id: 'P002', name: '林缘房屋集中区', level: 'high', priority: 2 },
-  { id: 'P003', name: '道路阻断点', level: 'medium', priority: 3 },
-  { id: 'P004', name: '次生风险区', level: 'medium', priority: 4 },
-  { id: 'P005', name: '下游居民点', level: 'low', priority: 5 }
+  { id: 'P001', name: '隐蔽工棚滑坡极高危区', level: 'high', priority: 1 },
+  { id: 'P002', name: '林缘历史散居未登记', level: 'high', priority: 2 },
+  { id: 'P003', name: '光学致盲区道路阻断', level: 'medium', priority: 3 },
+  { id: 'P004', name: 'SAR提取疑似新灾害点', level: 'medium', priority: 4 },
+  { id: 'P005', name: '下游村落缓冲影响区', level: 'low', priority: 5 }
 ];
 </script>
 

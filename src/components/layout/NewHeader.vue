@@ -6,42 +6,40 @@
           <el-icon :size="24"><Monitor /></el-icon>
         </div>
         <div class="title-group">
-          <h1 class="main-title">光学-SAR协同小范围灾害智能识别平台</h1>
+          <h1 class="main-title">飒影寻微——林下隐蔽承灾体识别平台</h1>
         </div>
       </div>
     </div>
 
-    <div class="header-center">
-      <div class="status-badges">
-        <div class="status-badge">
-          <el-icon><Location /></el-icon>
-          <span>监测区域：雅安市雨城区</span>
-        </div>
-        <div class="status-badge">
-          <el-icon><Timer /></el-icon>
-          <span>阶段：{{ currentPhaseDesc }}</span>
-        </div>
-        <div class="status-badge">
-          <el-icon><CircleCheck /></el-icon>
-          <span class="status-text">任务正常</span>
-        </div>
-      </div>
-    </div>
-
-    <nav class="header-nav">
-      <div 
-        v-for="(item, index) in navItems" 
-        :key="item.id"
-        class="nav-item"
-        :class="{ active: activeNav === item.id }"
-        @click="switchNav(item.id)"
-      >
-        <span class="nav-number">{{ String(index + 1).padStart(2, '0') }}</span>
-        <span class="nav-text">{{ item.name }}</span>
-      </div>
-    </nav>
+    <!-- 移除了冗余的中心状态栏和导航菜单 -->
+    <div class="header-center"></div>
 
     <div class="header-right">
+      <div class="swipe-toggle">
+        <span class="swipe-label">影像卷帘</span>
+        <el-switch
+          v-model="isSwipeMode"
+          @change="onSwipeModeChange"
+          active-color="#00e5ff"
+          inactive-color="#333"
+        />
+        <el-select 
+          v-if="isSwipeMode"
+          v-model="swipeLayerId"
+          placeholder="选择右侧影像"
+          size="small"
+          class="swipe-layer-select"
+          @change="onSwipeLayerChange"
+        >
+          <el-option label="默认模拟 SAR 图层" value="mock_sar" />
+          <el-option 
+            v-for="layer in availableLayers" 
+            :key="layer.id" 
+            :label="layer.name" 
+            :value="layer.id" 
+          />
+        </el-select>
+      </div>
       <div class="time-display">
         <el-icon><Clock /></el-icon>
         <span>{{ currentTime }}</span>
@@ -55,35 +53,34 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, inject } from 'vue';
+import { ref, onMounted, onUnmounted, computed } from 'vue';
 import { ElMessage } from 'element-plus';
-import { Monitor, Location, Timer, CircleCheck, Clock } from '@element-plus/icons-vue';
+import { Monitor, Clock } from '@element-plus/icons-vue';
+import { platformLayers } from '../../utils/layerStore';
 
-const activeNav = ref('dashboard');
-const currentTime = ref('');
-const currentPhase = inject('currentPhase', ref('pre'));
-const activeModule = inject('activeModule', ref('dashboard'));
+const isSwipeMode = ref(false);
+const swipeLayerId = ref('mock_sar');
 
-const navItems = [
-  { id: 'dashboard', name: '综合驾驶舱' },
-  { id: 'data', name: '数据管理' },
-  { id: 'registration', name: '配准融合' },
-  { id: 'pre', name: '灾前建档' },
-  { id: 'during', name: '灾中识别' },
-  { id: 'post', name: '灾后研判' },
-  { id: 'verify', name: '人工核验' },
-  { id: 'report', name: '报告导出' }
-];
-
-const currentPhaseDesc = computed(() => {
-  const phases: Record<string, string> = {
-    pre: '灾前-承灾目标建档',
-    during: '灾中-快速变化识别',
-    post: '灾后-受灾范围统计',
-    predict: '预测-次生风险'
-  };
-  return phases[currentPhase.value] || '灾前';
+const availableLayers = computed(() => {
+  return platformLayers.value.filter(l => l.type === 'custom' || l.type === 'sar' || l.type === 'result');
 });
+
+const onSwipeModeChange = (val: boolean) => {
+  if (typeof (window as any).toggleSwipeMode === 'function') {
+    (window as any).toggleSwipeMode(val, swipeLayerId.value);
+  } else {
+    ElMessage.warning('地图组件尚未准备好');
+    isSwipeMode.value = false;
+  }
+};
+
+const onSwipeLayerChange = (val: string) => {
+  if (isSwipeMode.value && typeof (window as any).toggleSwipeMode === 'function') {
+    (window as any).toggleSwipeMode(true, val);
+  }
+};
+
+const currentTime = ref('');
 
 const updateTime = () => {
   const now = new Date();
@@ -95,18 +92,6 @@ const updateTime = () => {
     minute: '2-digit',
     second: '2-digit'
   });
-};
-
-const switchNav = (id: string) => {
-  activeNav.value = id;
-  activeModule.value = id;
-  
-  // 更新当前阶段
-  if (id === 'pre') currentPhase.value = 'pre';
-  else if (id === 'during') currentPhase.value = 'during';
-  else if (id === 'post') currentPhase.value = 'post';
-  
-  ElMessage.success(`已切换到：${navItems.find(n => n.id === id)?.name}`);
 };
 
 onMounted(() => {
@@ -236,6 +221,18 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+.swipe-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 20px;
+}
+.swipe-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #00e5ff;
 }
 
 .time-display {
